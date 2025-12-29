@@ -1,0 +1,234 @@
+@font-face {
+  font-family: "Raleway";
+  src: url("../assets/fonts/Raleway-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Raleway";
+  src: url("../assets/fonts/Raleway-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+:root {
+  --gradient: hsl(6, 100%, 80%) to hsl(335, 100%, 65%);
+  --blue-200: hsl(243, 100%, 93%);
+  --grayish-blue: hsl(229, 7%, 55%);
+  --blue-850: hsl(228, 56%, 26%);
+  --blue-950: hsl(229, 57%, 11%);
+  --font-raleway: "Raleway", sans-serif;
+
+}
+
+*,
+*::before,
+*,::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: var(--blue-950);
+  background-image: url("../images/bg-mobile.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center, center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+}
+
+main {
+  width: 85%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.control-panel {
+  width: 100%;
+  max-width: 380px;
+  padding: 3rem;
+  border-radius: 10px;
+  border-top-right-radius: 7rem;
+  background-color: var(--blue-850);
+}
+
+.control-panel__header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.control-panel__actions {
+  display: flex;
+  gap: 1rem;
+  & button {
+    background-color: transparent;
+    border: none;
+  }
+  &:hover * {
+    cursor: pointer;
+  }
+}
+
+.control-panel__action {
+  list-style: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background-color: var(--blue-950);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  &:hover {
+    box-shadow: 0 0 1px 1px rgba(255, 255, 255, 1),
+                0 0 5px 5px rgba(255, 255, 255, 0.5),
+                0 0 10px 10px rgba(255, 255, 255, 0.2) ;
+    overlay: #fff;
+  }
+}
+
+.progress-bar {
+  width: 100%;
+  max-width: 560px;
+  padding: 2.6rem;
+  border-radius: 10px;
+  background-color: var(--blue-850);
+  color: var(--blue-200);
+  font-family: var(--font-raleway);
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+}
+
+.progress-bar__info {
+  width: 100%;
+  text-align: center;
+  font-weight: 400;
+}
+
+.progress-bar__indicator {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.progress {
+  width: 100%;
+  height: 18px;
+  background-color: var(--blue-950);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress__fill {
+  width: var(--value);
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    hsl(6, 100%, 80%),
+    hsl(335, 100%, 65%)
+  );
+  border-radius: inherit;
+  border: 3px solid var(--blue-950);
+  position: relative;
+}
+
+.progress__fill::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translate(0, -50%);
+}
+
+.progress-bar__remaining {
+  width: 180px;
+  padding: 1rem 1.2rem;
+  border-radius: 10px;
+  color: var(--grayish-blue);
+  background-color: #fff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  position: absolute;
+  right: 50%;
+  bottom: 0;
+  transform: translate(50%, 50%);
+  & span {
+    font-size: 2rem;
+    font-family: var(--font-raleway);
+    color: var(--blue-950);
+  }
+}
+
+.progress-bar__indicator {
+  margin-bottom: 1rem;
+}
+
+.progress-bar__labels {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+@media (min-width: 62rem) {
+  body {
+    background-image: url("../images/bg-desktop.png");
+    background-size: contain;
+    background-position: 0 100%;
+  }
+  .storage-component {
+    flex-direction: row;
+    align-items: end;
+    gap: 2.5rem;
+  }
+  .progress-bar__info {
+    text-align: start;
+  }
+  .progress-bar__remaining {
+    right: 23%;
+    bottom: 100%;
+    border-bottom-right-radius: 0;
+    transform: translate(50%, 33%);
+    &::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border: 24px solid transparent;
+      border-right-color: #fff;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      transform: translate(0, 50%);
+    }
+    & span {
+      font-size: 2.2rem;
+    }
+  }
+}

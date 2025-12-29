@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Fylo data storage component</title>
+  <link rel="stylesheet" href="./styles/style.css">
+</head>
+<body>
+
+  <main class="storage-component" aria-label="Fylo data storage dashboard">
+    <section class="control-panel">
+      <header class="control-panel__header">
+        <h1 class="control-panel__logo">
+          <img src="./images/logo.svg" alt="Logo Fylo">
+        </h1>
+        <nav class="control-panel__nav" aria-label="Storage actions">
+          <ul class="control-panel__actions">
+            <li class="control-panel__action">
+              <button type="button" aria-label="View documents">
+                <img src="./images/icon-document.svg" alt="" aria-hidden="true">
+              </button>
+            </li>
+            <li class="control-panel__action">
+              <button type="button" aria-label="Browse folders">
+                <img src="./images/icon-folder.svg" alt="" aria-hidden="true">
+              </button>
+            </li>
+            <li class="control-panel__action">
+              <button type="button" aria-label="Upload files">
+                <img src="./images/icon-upload.svg" alt="" aria-hidden="true">
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </header>
+    </section>
+
+    <section class="progress-bar" aria-labelledby="storage-info">
+      <p id="storage-info" class="progress-bar__info">You've used <strong>815 GB</strong> of your storage</p>
+      <p class="progress-bar__remaining" aria-live="polite" aria-label="185 gigabytes remaining"><span>185</span> GB Left</p>
+      <div class="progress-bar__indicator">
+        <div class="progress" role="progressbar" aria-valuenow="815" aria-valuemin="0" aria-valuemax="1000" aria-label="Storage usage: 815 GB of 1000 GB used">
+          <div class="progress__fill" style="--value: 76%"></div>
+        </div>
+        <div class="progress-bar__labels">
+          <span class="progress-bar__label--min">0 GB</span>
+          <span class="progress-bar__label--max">1000 GB</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  
+</body>
+</html>
